@@ -110,4 +110,4 @@ uv run streamlit run app.py
 
 ## Credits
 
-Course material and lesson examples are from **Codebasics**. Personal practice and revision notes are maintained by [Uday Prakash Rastogi](https://github.com/udayrastogi0531).
+Course material and lesson examples are from ***Uday*. Personal practice and revision notes are maintained by [Uday Prakash Rastogi](https://github.com/udayrastogi0531).
