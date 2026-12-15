@@ -19,7 +19,7 @@ The fun part: the frontend calls your *own* backend the same way you called the 
 | FastAPI + uv (10) | The backend service |
 | Pydantic + structured output (3, 7) | Clean input/output: `label`, `score`, `theme` |
 | Loops, lists, dicts (1) | Going through many reviews, collecting results |
-| SQLite database (12) | Saving every analyzed review to a `feedback.db` table |
+| SQLite database (11) | Saving every analyzed review to a `feedback.db` table |
 | Error handling (5) | One bad review must not crash the whole batch |
 | Calling APIs (9) | The frontend calling the backend |
 | Streamlit (4, 6) | The dashboard |
@@ -29,9 +29,8 @@ The fun part: the frontend calls your *own* backend the same way you called the 
 ## Step 1: Set up the project
 
 ```bash
-uv init 11_project_feedback_analyzer
-cd 11_project_feedback_analyzer
-uv add "fastapi[standard]" google-genai python-dotenv pydantic streamlit requests
+cd 12_project_feedback_analyzer
+uv sync --locked
 ```
 
 Put your Gemini key in a `.env` file (see `sample.env`):
@@ -67,9 +66,10 @@ Quick test: open **http://127.0.0.1:8000/docs**, try `/analyze` with a review, a
 
 ## Step 3: The frontend (`app.py`)
 
-Open a **second terminal** (keep the backend running in the first one) and run:
+Open a **second terminal** from the repository root and keep the backend running in the first one.
 
 ```bash
+cd 12_project_feedback_analyzer
 uv run streamlit run app.py
 ```
 
@@ -93,7 +93,7 @@ for review in reviews:
         results.append({"review": review, "label": "error", "score": 0, "theme": "error"})
 ```
 
-Then we build a small summary the owner cares about: how many reviews, the average score, the percent that are positive, and the single theme people mention most. Finally, a **Save to database** button writes every review into a SQLite table (`feedback.db`), and a **Saved history** section reads them all back. This is the read/write database idea from Lesson 12 — now the business keeps a growing record of all feedback, not just one report.
+Then we build a small summary the owner cares about: how many reviews, the average score, the percent that are positive, and the single theme people mention most. Finally, a **Save to database** button writes every review into a SQLite table (`feedback.db`), and a **Saved history** section reads them all back. This is the read/write database idea from Lesson 11 — now the business keeps a growing record of all feedback, not just one report.
 
 ---
 
