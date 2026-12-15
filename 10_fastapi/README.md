@@ -30,6 +30,15 @@ FastAPI is a popular, beginner-friendly way to build this "waiter" in Python.
 
 Until now we used `pip install`. From here we use **uv**, which is much faster and keeps each project clean and separate.
 
+From the repository root, open the existing lesson and install its locked dependencies.
+
+```bash
+cd 10_fastapi
+uv sync --locked
+```
+
+The lesson declares Python 3.14 or newer. The following commands are for recreating the lesson from scratch in a separate directory.
+
 First, create the project:
 
 ```bash
